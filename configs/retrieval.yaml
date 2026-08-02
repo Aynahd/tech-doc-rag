@@ -1,0 +1,25 @@
+# Retrieval tuning parameters — mirrors the lambda/alpha/beta/gamma weights
+# in TechDocRAG Eqs. 9 and 11. Start with these defaults, then tune against
+# your own gold QA set metrics (REHR/ECR/CSR) rather than eyeballing outputs.
+
+identifier_recall:
+  top_k: 10
+  lambda_bm25: 0.5
+  lambda_id_match: 0.35
+  lambda_meta_match: 0.15
+
+graph_expansion:
+  max_hops_default: 2
+
+summary_rerank:
+  top_l: 5
+  alpha_cosine: 0.7
+  beta_relscore: 0.2
+  gamma_typeprior: 0.1
+
+generation:
+  context_token_budget: 2048
+  model: claude-sonnet-4-6
+
+ocr:
+  confidence_threshold: 0.75

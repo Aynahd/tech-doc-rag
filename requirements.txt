@@ -1,0 +1,37 @@
+# --- Ingestion / parsing ---
+pymupdf==1.24.10          # layout-aware PDF parsing (fitz)
+pdfplumber==0.11.4        # table extraction fallback
+pytesseract==0.3.13       # OCR fallback for scanned/low-quality pages
+pillow==10.4.0
+camelot-py[cv]==0.11.0    # table extraction (lattice/stream)
+unstructured[pdf]==0.15.13  # general document partitioning fallback
+
+# --- NLP / identifiers ---
+regex==2024.9.11
+spacy==3.7.6
+
+# --- Embeddings / retrieval ---
+sentence-transformers==3.1.1
+rank-bm25==0.2.2
+qdrant-client==1.11.3     # swap for weaviate-client / chromadb / pgvector as needed
+
+# --- Graph ---
+networkx==3.3
+
+# --- LLM / generation ---
+requests==2.32.3         # used to call a local Ollama server (free, default)
+anthropic==0.36.0        # only needed if LLM_PROVIDER=anthropic (paid)
+
+# --- API ---
+fastapi==0.115.0
+uvicorn[standard]==0.31.0
+pydantic==2.9.2
+
+# --- Eval ---
+ragas==0.1.20
+pandas==2.2.3
+
+# --- Utils ---
+python-dotenv==1.0.1
+tqdm==4.66.5
+pyyaml==6.0.2
